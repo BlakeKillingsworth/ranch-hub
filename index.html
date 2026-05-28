@@ -3,10 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GSK Ranch Hub</title>
-    <!-- Tailwind CSS for high-visibility pasture design -->
+    <title>GSK Ranch Hub - Cloud Edition</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome for readable field icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         button, input, select { touch-action: manipulation; }
@@ -15,19 +13,13 @@
             border-color: #16a34a;
             outline: none;
         }
-        @keyframes flashGreen {
-            0% { background-color: rgba(22, 163, 74, 0.2); }
-            100% { background-color: transparent; }
-        }
-        .row-pulse { animation: flashGreen 2s ease-out; }
     </style>
 </head>
 <body class="bg-stone-100 text-stone-800 font-sans min-h-screen pb-12">
 
-    <!-- TOP NAVIGATION BAR -->
+    <!-- TOP NAV -->
     <nav class="bg-stone-900 text-white p-4 shadow-md flex justify-between items-center">
         <div class="flex items-center gap-3">
-            <!-- BRAND LOGO -->
             <svg width="42" height="42" viewBox="0 0 100 100" class="drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="50" cy="50" r="46" fill="none" stroke="#d97706" stroke-width="5"/>
                 <path d="M 32 30 L 24 30 A 20 20 0 0 0 44 50 L 44 42 L 36 42 M 44 42 L 44 50 A 20 20 0 0 0 24 70 L 44 70 M 44 50 L 56 50 M 76 34 L 56 34 A 16 16 0 0 0 56 66 L 76 66 M 56 50 L 76 34 M 56 50 L 76 66" fill="none" stroke="#d97706" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -35,14 +27,12 @@
             <h1 class="text-xl font-bold tracking-wide">GSK Ranch Hub</h1>
         </div>
         <span id="sync-status" class="bg-blue-600 text-xs px-3 py-1 rounded-full font-semibold flex items-center gap-1.5">
-            <span class="w-2 h-2 bg-white rounded-full animate-ping"></span> Connecting Cloud Data Pipeline...
+            Connecting...
         </span>
     </nav>
 
-    <!-- MAIN INTERFACE CONTAINER -->
+    <!-- KPI METRICS -->
     <main class="max-w-[98%] mx-auto p-4 space-y-6">
-
-        <!-- HERD MAKEUP KPI METRICS -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200">
                 <p class="text-xs text-stone-500 font-bold uppercase tracking-wider">Total Active Herd</p>
@@ -62,13 +52,10 @@
             </div>
         </div>
 
-        <!-- APP WORKSPACE GRID -->
         <div class="grid grid-cols-1 xl:grid-cols-5 gap-6">
-            
-            <!-- LEFT PANEL COLUMN: TWO ENTRY BOXES -->
+            <!-- LEFT ENTRY BOXES -->
             <div class="xl:col-span-1 space-y-6">
-                
-                <!-- BOX 1: QUICK ADD CALF TO EXISTING COW -->
+                <!-- FORM 1: CALF -->
                 <div class="bg-white p-5 rounded-2xl shadow-sm border border-stone-200">
                     <h2 class="text-base font-bold text-stone-900 mb-3 flex items-center gap-2">
                         <i class="fa-solid fa-baby-carriage text-emerald-600"></i> Add Calf
@@ -76,7 +63,7 @@
                     <form id="add-calf-form" class="space-y-4">
                         <div>
                             <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Target Season Year</label>
-                            <select id="calf-year" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs font-semibold focus:ring-2 focus:ring-emerald-500 outline-none">
+                            <select id="calf-year" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs font-semibold outline-none">
                                 <option value="2026" selected>2026 Season</option>
                                 <option value="2025">2025 Season</option>
                                 <option value="2024">2024 Season</option>
@@ -85,7 +72,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Select Associated Cow</label>
-                            <select id="calf-mother" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs font-semibold focus:ring-2 focus:ring-emerald-500 outline-none" required>
+                            <select id="calf-mother" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs font-semibold outline-none" required>
                                 <option value="">-- Choose Dam --</option>
                                 <option value="1">Cow 1</option>
                                 <option value="1606">Cow 1606</option>
@@ -102,32 +89,32 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Calving Birth Date</label>
-                            <input type="text" id="calf-birthdate" placeholder="e.g., Feb or 02/15" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs font-bold focus:ring-2 focus:ring-emerald-500 outline-none" required>
+                            <input type="text" id="calf-birthdate" placeholder="e.g., Feb or 02/15" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs font-bold outline-none" required>
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Calf Tag Number</label>
-                            <input type="text" id="calf-tag-num" placeholder="e.g., 32" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs font-mono font-bold focus:ring-2 focus:ring-emerald-500 outline-none" required>
+                            <input type="text" id="calf-tag-num" placeholder="e.g., 32" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs font-mono font-bold outline-none" required>
                         </div>
                         <div class="grid grid-cols-2 gap-2">
                             <div>
                                 <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Calf Sex</label>
-                                <select id="calf-sex" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs font-semibold focus:ring-2 focus:ring-emerald-500 outline-none">
+                                <select id="calf-sex" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs font-semibold outline-none">
                                     <option value="Bull">Bull</option>
                                     <option value="Heifer">Heifer</option>
                                 </select>
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Sire # (Bull)</label>
-                                <input type="text" id="calf-sire" value="503" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs font-bold focus:ring-2 focus:ring-emerald-500 outline-none">
+                                <input type="text" id="calf-sire" value="503" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs font-bold outline-none">
                             </div>
                         </div>
-                        <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold p-2.5 rounded-xl shadow-md transition text-xs flex justify-center items-center gap-1.5">
-                            <i class="fa-solid fa-cloud-arrow-up"></i> Link Calf to Sheets
+                        <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold p-2.5 rounded-xl shadow-md text-xs">
+                            Link Calf to Sheets
                         </button>
                     </form>
                 </div>
 
-                <!-- BOX 2: ADD A WHOLE NEW ANIMAL HEAD ENTRY ROW -->
+                <!-- FORM 2: HEAD -->
                 <div class="bg-white p-5 rounded-2xl shadow-sm border border-stone-200">
                     <h2 class="text-base font-bold text-stone-900 mb-3 flex items-center gap-2">
                         <i class="fa-solid fa-plus text-stone-700"></i> Add Head
@@ -135,7 +122,7 @@
                     <form id="add-head-form" class="space-y-4">
                         <div>
                             <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Season Year</label>
-                            <select id="head-year" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs font-semibold focus:ring-2 focus:ring-emerald-500 outline-none">
+                            <select id="head-year" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs font-semibold outline-none">
                                 <option value="2026" selected>2026 Season</option>
                                 <option value="2025">2025 Season</option>
                                 <option value="2024">2024 Season</option>
@@ -144,29 +131,26 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Cow / Animal ID #</label>
-                            <input type="text" id="head-cow" placeholder="Type custom number..." class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm font-black focus:ring-2 focus:ring-emerald-500 outline-none" required>
+                            <input type="text" id="head-cow" placeholder="Type custom number..." class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm font-black outline-none" required>
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Maternal Dam #</label>
-                            <input type="text" id="head-dam" placeholder="e.g., 440-R" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
+                            <input type="text" id="head-dam" placeholder="e.g., 440-R" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Bloodline</label>
-                            <input type="text" id="head-bloodline" placeholder="Brinks" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
+                            <input type="text" id="head-bloodline" placeholder="Brinks" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-xs outline-none">
                         </div>
-                        <button type="submit" class="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold p-2.5 rounded-xl shadow-md transition text-xs flex justify-center items-center gap-1.5">
-                            <i class="fa-solid fa-plus text-emerald-400"></i> Save New Row
+                        <button type="submit" class="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold p-2.5 rounded-xl shadow-md text-xs">
+                            Save New Row
                         </button>
                     </form>
                 </div>
-
             </div>
 
-            <!-- RIGHT COLUMN: MASTER TIMELINE VIEW WITH DIRECT IN-LINE EDITING -->
+            <!-- RIGHT TABLE -->
             <div class="xl:col-span-4 bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
                 <div class="p-4 bg-stone-50 border-b border-stone-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                    
-                    <!-- FILTER SELECTION -->
                     <div class="flex items-center gap-1 bg-stone-200 p-1 rounded-xl">
                         <button onclick="setYearFilter('2026')" id="btn-filter-2026" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">2026 Season</button>
                         <button onclick="setYearFilter('2025')" id="btn-filter-2025" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">2025</button>
@@ -174,7 +158,6 @@
                         <button onclick="setYearFilter('2023')" id="btn-filter-2023" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">2023</button>
                         <button onclick="setYearFilter('All')" id="btn-filter-All" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">All Years</button>
                     </div>
-
                     <button onclick="fetchSheetRecords()" class="bg-stone-200 text-stone-700 px-3 py-1.5 rounded-xl text-xs font-bold hover:bg-stone-300 transition">
                         <i class="fa-solid fa-arrows-rotate mr-1"></i> Refresh Live Feed
                     </button>
@@ -184,7 +167,7 @@
                     <table class="w-full text-left border-collapse whitespace-nowrap">
                         <thead class="sticky top-0 bg-stone-100 z-10 shadow-sm">
                             <tr class="text-stone-600 text-xs uppercase border-b border-stone-200">
-                                <th class="p-3 text-center">Trash</th>
+                                <th class="p-3 text-center">Delete</th>
                                 <th class="p-3">Year</th>
                                 <th class="p-3">Cow #</th>
                                 <th class="p-3">Dam #</th>
@@ -202,73 +185,24 @@
                             </tr>
                         </thead>
                         <tbody id="timeline-body" class="divide-y divide-stone-100 text-sm">
-                            <tr><td colspan="15" class="p-8 text-center text-stone-400 italic">Streaming live cloud data records...</td></tr>
+                            <tr><td colspan="15" class="p-8 text-center text-stone-400 italic">Connecting to cloud sheet...</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
-
         </div>
     </main>
 
     <script>
-        // INTEGRATION LIVE PIPELINE URL SUCCESSFULLY WRITTEN HERE
-        const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbwXCypgPOqUs8Zgp6hM4ewXFJffE4hBnIwLCHEJLwxTEyOlHXVmCfnG6o2FuErTYpfKng/exec';
-        
+        const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbxvPRZQtAh4qogkN8JzkdHl0M4sMn8CzmanGN-1cwdPwdVcwPguFuLX2X87YOMrqhcqjA/exec';
+
         let masterRecordsList = [];
         let currentYearFilter = '2026';
 
-        const herdBaseProfileMapping = {
-            "1": { dam: "—", birth: "~10-12 years old", bloodline: "—" },
-            "1606": { dam: "440-R Y07", birth: "3/16", bloodline: "Brinks" },
-            "C11": { dam: "341-R", birth: "3/15", bloodline: "Brinks" },
-            "E01": { dam: "446-R", birth: "2/17", bloodline: "Brinks" },
-            "E13": { dam: "355-R Y03", birth: "6/17", bloodline: "Brinks" },
-            "37A": { dam: "E13", birth: "1/22", bloodline: "Brinks" },
-            "2101": { dam: "1608", birth: "2021-04-12", bloodline: "Brinks" },
-            "2106": { dam: "1610", birth: "2021-04-15", bloodline: "Brinks" },
-            "2112": { dam: "E23", birth: "2021-04-18", bloodline: "Brinks" },
-            "Black Heifer A": { dam: "?", birth: "Mar 23", bloodline: "—" },
-            "Black Heifer B": { dam: "?", birth: "Mar 23", bloodline: "—" }
-        };
-
-        // MULTI-DEVICE TRANSLATION PATTERNS FOR FIELD LOGGING
-        function calculateAutomatedDates(calvingString) {
-            if (!calvingString) return { due: '', sell: '' };
-            const monthsArray = ["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sept", "Oct", "Nov", "Dec"];
-            let cleanStr = calvingString.trim().replace(/[^a-zA-Z0-9/-\s]/g, ""); 
-            
-            let matchedMonthIndex = -1;
-            monthsArray.forEach((m, idx) => {
-                if (cleanStr.toLowerCase().includes(m.toLowerCase())) matchedMonthIndex = idx;
-            });
-
-            if (matchedMonthIndex !== -1) {
-                let dueMonthIdx = (matchedMonthIndex + 9) % 12;
-                let sellMonthIdx = (matchedMonthIndex + 8) % 12;
-                return { due: monthsArray[dueMonthIdx], sell: monthsArray[sellMonthIdx] };
-            }
-
-            let finalCleanDate = cleanStr;
-            if (cleanStr.includes('/') || cleanStr.includes('-')) {
-                const parts = cleanStr.split(/[-/]/);
-                if (parts.length === 2) {
-                    const currentYear = new Date().getFullYear();
-                    finalCleanDate = `${currentYear}/${parts[0]}/${parts[1]}`;
-                }
-            }
-
-            const dateParsed = Date.parse(finalCleanDate);
-            if (!isNaN(dateParsed)) {
-                const baseDate = new Date(dateParsed);
-                const dueDateObj = new Date(baseDate.getTime() + (283 * 24 * 60 * 60 * 1000));
-                const sellDateObj = new Date(baseDate.getTime() + (243 * 24 * 60 * 60 * 1000));
-                return {
-                    due: dueDateObj.toLocaleDateString('en-US', { month: 'short' }),
-                    sell: sellDateObj.toLocaleDateString('en-US', { month: 'short' })
-                };
-            }
-            return { due: '', sell: '' };
+        function setSyncStatus(text, bgClass) {
+            const el = document.getElementById("sync-status");
+            el.className = `${bgClass} text-xs px-3 py-1 rounded-full font-semibold flex items-center gap-1.5`;
+            el.innerHTML = text;
         }
 
         async function fetchSheetRecords() {
@@ -280,7 +214,7 @@
                 setSyncStatus("Live Cloud Database", "bg-blue-600");
             } catch (err) {
                 console.error(err);
-                setSyncStatus("Offline Pipeline Active", "bg-red-600");
+                setSyncStatus("Connection Error", "bg-red-600");
             }
         }
 
@@ -294,16 +228,24 @@
                     body: JSON.stringify(payload)
                 });
                 setSyncStatus("Changes Saved", "bg-emerald-600");
-                setTimeout(fetchSheetRecords, 1000); 
+                setTimeout(fetchSheetRecords, 1200); 
             } catch (err) {
                 setSyncStatus("Save Error", "bg-red-600");
             }
         }
 
-        function setSyncStatus(text, bgClass) {
-            const el = document.getElementById("sync-status");
-            el.className = `${bgClass} text-xs px-3 py-1 rounded-full font-semibold flex items-center gap-1.5`;
-            el.innerHTML = `<span class="w-2 h-2 bg-white rounded-full animate-pulse"></span> ${text}`;
+        function calculateAutomatedDates(calvingString) {
+            if (!calvingString) return { due: '', sell: '' };
+            const monthsArray = ["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sept", "Oct", "Nov", "Dec"];
+            let cleanStr = calvingString.trim();
+            let matchedMonthIndex = -1;
+            monthsArray.forEach((m, idx) => {
+                if (cleanStr.toLowerCase().includes(m.toLowerCase())) matchedMonthIndex = idx;
+            });
+            if (matchedMonthIndex !== -1) {
+                return { due: monthsArray[(matchedMonthIndex + 9) % 12], sell: monthsArray[(matchedMonthIndex + 8) % 12] };
+            }
+            return { due: '—', sell: '—' };
         }
 
         function setYearFilter(year) {
@@ -316,12 +258,11 @@
         }
 
         function deleteRowItem(id) {
-            if (confirm('Delete this livestock entry permanently from your shared cloud sheet?')) {
+            if (confirm('Delete this entry permanently from your Google Sheet?')) {
                 commitSheetChange({ action: "delete", id: id });
             }
         }
 
-        // FORM 1: QUICK ADD CALF
         document.getElementById('add-calf-form').addEventListener('submit', function(e) {
             e.preventDefault();
             const year = document.getElementById('calf-year').value;
@@ -331,22 +272,22 @@
             const sex = document.getElementById('calf-sex').value;
             const sire = document.getElementById('calf-sire').value.trim();
 
-            const recordId = masterRecordsList.length > 0 ? Math.max(...masterRecordsList.map(r => parseInt(r.id || 0))) + 1 : 1;
-            const calculated = calculateAutomatedDates(calvingDate);
-
+            let newId = Date.now();
+            let calc = calculateAutomatedDates(calvingDate);
+            
             const payload = {
                 action: "add",
-                id: recordId,
-                record: { id: recordId, year, cow, calvingDate, tag, sex, sire: sire || '503', due: calculated.due || '—', expSell: calculated.sell || '—' }
+                record: {
+                    id: newId, year, cow, dam: '—', bloodline: '—', cowBirth: '—',
+                    due: calc.due, calvingDate, tag, sex, sire: sire || '503', expSell: calc.sell, price: '', weight: '', notes: ''
+                }
             };
-
+            
             commitSheetChange(payload);
-            document.getElementById('calf-mother').value = '';
             document.getElementById('calf-birthdate').value = '';
             document.getElementById('calf-tag-num').value = '';
         });
 
-        // FORM 2: ADD HEAD (MANUAL ONLY)
         document.getElementById('add-head-form').addEventListener('submit', function(e) {
             e.preventDefault();
             const year = document.getElementById('head-year').value;
@@ -354,53 +295,39 @@
             const dam = document.getElementById('head-dam').value.trim() || '—';
             const bloodline = document.getElementById('head-bloodline').value.trim() || '—';
 
-            const recordId = masterRecordsList.length > 0 ? Math.max(...masterRecordsList.map(r => parseInt(r.id || 0))) + 1 : 1;
-            
+            let newId = Date.now();
             const payload = {
                 action: "add",
-                id: recordId,
-                record: { id: recordId, year, cow, dam, bloodline, cowBirth: '—', due: '—', calvingDate: '—', tag: '—', sex: '—', sire: '503', expSell: '—', notes: 'New row generated' }
+                record: {
+                    id: newId, year, cow, dam, bloodline, cowBirth: '—', due: '—', calvingDate: '—', tag: '—', sex: '—', sire: '503', expSell: '—', price: '', weight: '', notes: 'New Entry'
+                }
             };
-
+            
             commitSheetChange(payload);
             document.getElementById('head-cow').value = '';
             document.getElementById('head-dam').value = '';
             document.getElementById('head-bloodline').value = '';
         });
 
-        function calculateHerdMakeupMetrics(filtered) {
-            let staticBullsCount = 1;
-            let calfBullsCount = filtered.filter(r => r.sex === 'Bull').length;
-            let activeCowsCount = [...new Set(filtered.map(r => r.cow))].filter(c => !c.toLowerCase().includes('bull')).length;
-            let activeCalvesCount = filtered.filter(r => r.tag !== '—' && r.tag !== '').length;
-
-            document.getElementById('kpi-total-herd').innerText = staticBullsCount + activeCowsCount + activeCalvesCount;
-            document.getElementById('kpi-total-bulls').innerText = staticBullsCount + calfBullsCount;
-            document.getElementById('kpi-total-cows').innerText = activeCowsCount;
-            document.getElementById('kpi-total-calves').innerText = activeCalvesCount;
-        }
-
         function renderTableGrid() {
             const tbody = document.getElementById('timeline-body');
             const filtered = currentYearFilter === 'All' ? masterRecordsList : masterRecordsList.filter(r => r.year === currentYearFilter);
 
-            calculateHerdMakeupMetrics(filtered);
+            let staticBulls = 1;
+            let activeCows = [...new Set(filtered.map(r => r.cow))].filter(c => !c.toLowerCase().includes('bull')).length;
+            let activeCalves = filtered.filter(r => r.tag !== '—' && r.tag !== '' && r.tag !== undefined).length;
+            document.getElementById('kpi-total-herd').innerText = staticBulls + activeCows + activeCalves;
+            document.getElementById('kpi-total-bulls').innerText = staticBulls + filtered.filter(r => r.sex === 'Bull').length;
+            document.getElementById('kpi-total-cows').innerText = activeCows;
+            document.getElementById('kpi-total-calves').innerText = activeCalves;
 
             ['All', '2026', '2025', '2024', '2023'].forEach(y => {
-                const btn = document.getElementById(`btn-filter-${y}`);
-                if (btn) btn.className = y === currentYearFilter ? "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-900 shadow-sm" : "px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900";
+                document.getElementById(`btn-filter-${y}`).className = y === currentYearFilter ? "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-900 shadow-sm" : "px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900";
             });
 
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="15" class="p-8 text-center text-stone-400 italic">No logs found on sheet database for this year selection filter.</td></tr>`;
-                return;
-            }
-
             tbody.innerHTML = filtered.map(r => `
-                <tr id="row-${r.id}" class="hover:bg-stone-50 border-b border-stone-100 transition">
-                    <td class="p-3 text-center">
-                        <button onclick="deleteRowItem(${r.id})" class="text-stone-300 hover:text-red-600 transition"><i class="fa-solid fa-trash-can"></i></button>
-                    </td>
+                <tr class="hover:bg-stone-50 border-b border-stone-100">
+                    <td class="p-3 text-center"><button onclick="deleteRowItem(${r.id})" class="text-stone-300 hover:text-red-600"><i class="fa-solid fa-trash-can"></i></button></td>
                     <td class="p-3"><span class="px-2 py-0.5 bg-stone-200 text-stone-700 font-bold text-xs rounded">${r.year}</span></td>
                     <td class="p-3 font-black text-stone-900">Cow ${r.cow}</td>
                     <td class="p-1"><input type="text" value="${r.dam||''}" onchange="inlineSave(${r.id},'dam',this.value)" class="inline-input w-24 bg-transparent border border-transparent rounded px-2 py-1 text-xs font-mono font-bold text-stone-600 focus:border-stone-300 focus:bg-white"></td>
@@ -425,7 +352,7 @@
             `).join('');
         }
 
-        setTimeout(fetchSheetRecords, 500);
+        window.onload = fetchSheetRecords;
     </script>
 </body>
 </html>
